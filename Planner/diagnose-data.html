@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostiquer les données</title>
+</head>
+<body>
+    <h1>Diagnostiquer les données de l'app</h1>
+    <button onclick="checkData()">Vérifier les données</button>
+    <div id="result"></div>
+
+    <script src="utils/storage.js"></script>
+
+    <script>
+        function checkData() {
+            const freeSlots = StorageManager.getFreeSlots();
+            const subjects = StorageManager.getSubjects();
+            const hobbies = StorageManager.getHobbies();
+            const planning = JSON.parse(localStorage.getItem('autoPlanning') || '[]');
+
+            document.getElementById('result').innerHTML = `
+                <h2>État des données:</h2>
+                <p><strong>Temps libres:</strong> ${freeSlots.length} créneaux</p>
+                <p><strong>Matières:</strong> ${subjects.length} matières</p>
+                <p><strong>Hobbies:</strong> ${hobbies.length} hobbies</p>
+                <p><strong>Planning existant:</strong> ${planning.length} sessions</p>
+
+                <h3>Détails des temps libres:</h3>
+                <pre>${JSON.stringify(freeSlots, null, 2)}</pre>
+
+                <h3>Détails des matières:</h3>
+                <pre>${JSON.stringify(subjects, null, 2)}</pre>
+            `;
+        }
+    </script>
+</body>
+</html>

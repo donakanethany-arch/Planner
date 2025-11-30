@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Auto Planning</title>
+</head>
+<body>
+    <h1>Test Auto Planning</h1>
+    <button onclick="testAutoPlanning()">Test Auto Planning</button>
+    <div id="result"></div>
+
+    <script src="utils/storage.js"></script>
+    <script src="utils/auto-planning.js"></script>
+
+    <script>
+        function testAutoPlanning() {
+            // Add sample data
+            const sampleFreeSlots = [
+                { id: 1, day: 'Lundi', startTime: '09:00', endTime: '12:00' },
+                { id: 2, day: 'Mardi', startTime: '14:00', endTime: '17:00' }
+            ];
+
+            const sampleSubjects = [
+                { id: 1, name: 'Mathématiques', priority: 1, estimatedTime: 60 },
+                { id: 2, name: 'Physique', priority: 2, estimatedTime: 45 }
+            ];
+
+            StorageManager.saveFreeSlots(sampleFreeSlots);
+            StorageManager.saveSubjects(sampleSubjects);
+
+            // Test generation
+            try {
+                const planning = AutoPlanningGenerator.generateAutoPlanning(sampleFreeSlots, sampleSubjects);
+                document.getElementById('result').innerHTML = `
+                    <h2>Planning généré avec succès!</h2>
+                    <p>Nombre de sessions: ${planning.length}</p>
+                    <pre>${JSON.stringify(planning, null, 2)}</pre>
+                `;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <h2>Erreur lors de la génération:</h2>
+                    <p>${error.message}</p>
+                    <pre>${error.stack}</pre>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
